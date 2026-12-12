@@ -1,0 +1,61 @@
+/* Weihnachts-Theme – greift nur, wenn xmas.js die Klasse .xmas setzt (1. Dez. bis 6. Jan.) */
+.xmas footer{position:relative}
+
+/* ---------- Lichterkette ---------- */
+.xg{position:absolute;pointer-events:none;z-index:3}
+.xg svg{position:absolute;inset:0;overflow:visible}
+.xg path{fill:none;stroke:#2e2826;stroke-width:1.3;stroke-linecap:round;opacity:.7}
+.xg-top{left:0;right:0;top:100%;height:34px}
+.xg-sec{left:0;right:0;top:0;height:64px}
+.xg-film{left:0;right:0;top:env(safe-area-inset-top,0px);height:80px;z-index:5}
+.xg-roof{inset:-7% -7% auto -7%;height:52%;z-index:4}
+.xg-roof path{stroke-width:1.6;opacity:.85}
+
+.xg .b{position:absolute;width:7px;height:11px;margin-left:-3.5px;transform-origin:50% 0;transform:rotate(calc(var(--r) * .55));
+  border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:#d9cfc4;box-shadow:inset -1px -2px 2px rgba(0,0,0,.12);
+  transition:background .5s ease,box-shadow .5s ease;transition-delay:calc(var(--i) * 45ms)}
+.xg .b::before{content:"";position:absolute;left:1px;right:1px;top:-3px;height:4px;border-radius:1px;background:#3a3230}
+.xg .b::after{content:"";position:absolute;left:50%;top:60%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;
+  background:radial-gradient(circle,var(--h) 0%,transparent 68%);opacity:0;transition:opacity .9s ease;transition-delay:inherit}
+.xg .b.w{--c:#fff3d6;--h:rgba(255,204,120,.8)}
+.xg .b.g{--c:#ffd463;--h:rgba(255,180,55,.72)}
+.xg .b.r{--c:#ff5246;--h:rgba(238,58,44,.6)}
+.xg .b.c{--c:#ffa35a;--h:rgba(232,128,52,.66)}
+.xg.on .b{background:var(--c);box-shadow:0 0 6px 1px var(--h),inset -1px -2px 2px rgba(0,0,0,.08);animation:xtw var(--tw) var(--td) ease-in-out infinite}
+.xg.on .b::after{opacity:1}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.72}}
+.xg-top .b{width:6px;height:9px;margin-left:-3px}
+.xg-top .b::after{width:30px;height:30px;margin:-15px 0 0 -15px}
+
+/* ---------- Warmes Leuchten ---------- */
+.xmas main .sec,.xmas footer{isolation:isolate}
+.xmas main .sec::before,.xmas footer::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 100% at 50% 0,rgba(255,196,112,.16),transparent 70%)}
+.xmas .hero-bg .glowblob{background:radial-gradient(circle,rgba(240,170,80,.3),transparent 60%)}
+.xmas .hero-art::before{content:"";position:absolute;inset:-12%;z-index:-1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%,rgba(255,190,100,.32),rgba(255,190,100,.08) 45%,transparent 70%);animation:xglow 6s ease-in-out infinite}
+@keyframes xglow{0%,100%{opacity:.75;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+
+/* Gruß im Hero */
+.xmas-greet{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 16px 8px 12px;border-radius:40px;
+  font:600 .8rem/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:#8a4a1e;
+  background:linear-gradient(180deg,rgba(255,250,240,.9),rgba(255,240,220,.85));border:1px solid rgba(196,115,58,.35);
+  box-shadow:0 10px 30px -14px rgba(196,115,58,.6),0 0 0 4px rgba(255,210,140,.15);animation:xin .9s .3s var(--ease) both}
+.xmas-greet svg{width:15px;height:15px;fill:#e0a100;filter:drop-shadow(0 0 4px rgba(255,190,60,.9));animation:xstar 3.2s ease-in-out infinite}
+@keyframes xstar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(18deg)}}
+@keyframes xin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.xmas-foot{margin:0;padding:22px 0 4px;text-align:center;font:600 .82rem/1.5 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--copper-2)}
+
+/* ---------- Schnee ---------- */
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:48}
+
+@media (max-width:700px){
+  .xmas-greet{font-size:.68rem;letter-spacing:.12em;padding:7px 12px 7px 10px;margin-bottom:14px}
+  .xg .b{width:6px;height:9px;margin-left:-3px}
+  .xg .b::after{width:28px;height:28px;margin:-14px 0 0 -14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .xg .b,.xg .b::after{transition:none}
+  .xg.on .b,.xmas .hero-art::before,.xmas-greet,.xmas-greet svg{animation:none}
+}
+@media print{.xg,.xmas-snow,.xmas-greet,.xmas-foot{display:none}}
