@@ -84,7 +84,7 @@
   const pin = document.querySelector(".film-pin");
   if (pin) build(pin, swags(260), { cls: "xg-film", sag: () => (small() ? 14 : 22), gap: () => (small() ? 32 : 42) });
 
-  document.querySelectorAll("main .sec, footer").forEach(s =>
+  document.querySelectorAll("footer").forEach(s =>
     build(s, swags(300), { cls: "xg-sec", sag: () => (small() ? 12 : 18), gap: () => (small() ? 32 : 40) }));
 
   // Lichterkette entlang der Dachkante der Hero-Grafik

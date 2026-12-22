@@ -237,7 +237,7 @@ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEac
 $$("[data-reveal]").forEach(el=>io?io.observe(el):el.classList.add("in"));
 
 let ticking=false;
-const prog=$("#progress"),fab=$("#fab"),layers=$$("#heroArt .layer"),bgLayers=$$(".hero-bg .lines");
+const prog=$("#progress"),fab=$("#fab"),mbar=$("#mbar"),layers=$$("#heroArt .layer"),bgLayers=$$(".hero-bg .lines");
 const navLinks=$$("#menu a"),secs=navLinks.map(a=>$(a.getAttribute("href")));
 /* Lagen nur bei Größenänderung messen; beim Scrollen reicht scrollY */
 let tops=[],heroTop=0,maxY=1,vh=innerHeight;
@@ -254,7 +254,7 @@ function onScroll(){
   const y=scrollY;
   prog.style.transform=`scaleX(${(Math.min(1,y/maxY)).toFixed(4)})`;
   flag(header,"scrolled",y>20);
-  flag(fab,"show",y>vh*.6);
+  flag(fab,"show",y>vh*.6);mbar.classList.toggle("show",y>vh*.6);
   /* Parallax nur, solange der Hero im Bild ist */
   const hy=y-heroTop;
   if(!reduce&&!calm()&&hy>-vh&&hy<vh*1.5){
