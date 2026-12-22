@@ -645,3 +645,25 @@ footer{background:var(--bg-2);padding-block:70px 30px;border-top:1px solid var(-
   .film{height:auto}
   .film-pin{display:none}
 }
+
+/* ---------- Kontakt: Öffnungszeiten kompakt (in Kontakt integriert) ---------- */
+.hours-mini{margin-top:34px}
+.hm-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hm-head h3{font:700 1.2rem var(--f-display)}
+.hm-head .status{margin-top:0;padding:8px 14px;font-size:.78rem}
+.hours-mini .row{padding:11px 18px;font-size:.95rem}
+
+/* ---------- Handy: feste Kontaktleiste unten ---------- */
+.mbar{display:none}
+@media (max-width:620px){
+  .mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;padding:6px;border-radius:16px;background:rgba(28,24,22,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -14px rgba(0,0,0,.55);transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:11px;color:#fff;font:600 .82rem var(--f-label);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.07)}
+  .mbar a.wa svg{color:#3ccf7a}
+  .mbar a.go{background:var(--copper);color:#1a1112}
+  .mbar svg{width:18px;height:18px;flex:none}
+  .fab{display:none}
+  footer{padding-bottom:90px}
+  .in-film .mbar{opacity:0;pointer-events:none}
+}
+@media (min-width:861px){.booking form{position:sticky;top:96px}}
