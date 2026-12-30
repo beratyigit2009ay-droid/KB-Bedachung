@@ -1,5 +1,5 @@
 /* Weihnachts-Theme: Lichterketten, warmes Leuchten und leiser Schnee.
-   Läuft automatisch vom 1. Dezember bis 6. Januar.
+   Läuft automatisch vom 1. Dezember bis 6. Januar, Pause an Silvester und Neujahr.
    Abschalten: XMAS unten auf "off" setzen (oder Datei samt <script>/<link> entfernen).
    Testen außerhalb der Saison: ?xmas=1 an die Adresse hängen, ?xmas=0 schaltet aus. */
 (() => {
@@ -7,7 +7,8 @@
 
   const q = new URLSearchParams(location.search).get("xmas");
   const d = new Date(), m = d.getMonth(), day = d.getDate();
-  const season = m === 11 || (m === 0 && day <= 6);
+  const silvester = (m === 11 && day === 31) || (m === 0 && day === 1); // da läuft das Feuerwerk aus feiertage.js
+  const season = !silvester && (m === 11 || (m === 0 && day <= 6));
   const on = q === "1" ? true : q === "0" ? false : XMAS === "on" ? true : XMAS === "off" ? false : season;
   if (!on) return;
 
