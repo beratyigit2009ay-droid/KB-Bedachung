@@ -1,9 +1,9 @@
 /* Weihnachts-Theme: Lichterketten, warmes Leuchten und leiser Schnee.
-   Läuft automatisch vom 1. Dezember bis 6. Januar, Pause an Silvester und Neujahr.
+   Seit 31.12.2026 ausgeschaltet (Wunsch von Berat). Mit "auto" läuft es wieder vom 1. Dezember bis 6. Januar.
    Abschalten: XMAS unten auf "off" setzen (oder Datei samt <script>/<link> entfernen).
    Testen außerhalb der Saison: ?xmas=1 an die Adresse hängen, ?xmas=0 schaltet aus. */
 (() => {
-  const XMAS = "auto"; // "auto" | "on" | "off"
+  const XMAS = "off"; // "auto" | "on" | "off"
 
   const q = new URLSearchParams(location.search).get("xmas");
   const d = new Date(), m = d.getMonth(), day = d.getDate();
